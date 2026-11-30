@@ -1,0 +1,6 @@
+<footer class="site-footer">
+  <ul class="socials" aria-label="One Lone Raven elsewhere">
+    {% for social in socials %}<li><a href="{{ social.url }}"{% if social.url == "#" %} data-placeholder{% endif %}>{{ social.label }}</a></li>{% endfor %}
+  </ul>
+  <p class="copyright">© 2026 One Lone Raven</p>
+</footer>

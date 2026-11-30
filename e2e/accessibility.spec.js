@@ -15,17 +15,15 @@ async function violations() {
   return result.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(" ")).join(", ")}`);
 }
 
-for (const colorScheme of ["light", "dark"]) {
-  describe(`${colorScheme} theme at phone width @safari`, () => {
-    before(async function () {
-      if (!browser.isBidi) {
-        // Safari speaks classic WebDriver only, which can't emulate a colour scheme or set the viewport.
-        if (colorScheme === "dark") this.skip();
-        await browser.setWindowSize(375, 812);
-        return;
-      }
-      await browser.setViewport({ width: 375, height: 812 });
-      await browser.emulate("colorScheme", colorScheme);
+// The site is dark only, so it's scanned at a phone and a desktop width instead of in two themes.
+for (const [width, height] of [
+  [375, 812],
+  [1280, 800],
+]) {
+  describe(`${width}px wide @safari`, () => {
+    before(async () => {
+      if (browser.isBidi) await browser.setViewport({ width, height });
+      else await browser.setWindowSize(width, height);
     });
 
     for (const path of PAGES) {

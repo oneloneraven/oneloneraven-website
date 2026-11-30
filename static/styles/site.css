@@ -1,0 +1,476 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 700 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ground: #121212;
+  --surface: #1a1a1a;
+  --ink: #e4e4e4;
+  --muted: #8a8a8a;
+  --raven: #bdbdbd;
+  --flock: #0a0a0a;
+  --rule: #262626;
+  --deaftly-glow: #6a4596;
+  --deaftly-text: #c7a8e6;
+  --climbing-logbook-glow: #ff2727;
+  --climbing-logbook-text: #ff5a5a;
+  --beyond-borders-glow: #f2a900;
+  --beyond-borders-text: #f2a900;
+  --heading: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --body: "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --measure: 70rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 112.5%;
+  line-height: 1.55;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.cap {
+  font-family: var(--heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.kicker {
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.1rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.button:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.secondary:hover {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.section-head {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 4rem var(--gutter) 2rem;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.product-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3rem var(--gutter);
+  border-top: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.product-row.flip {
+  grid-template-columns: 1fr 1.1fr;
+}
+
+.product-row.flip .product-text {
+  order: 2;
+}
+
+.product-row.no-shots {
+  grid-template-columns: 1fr;
+}
+
+.product-row > :not(.glow) {
+  position: relative;
+  min-width: 0;
+}
+
+.product-row .glow {
+  position: absolute;
+  top: -4rem;
+  right: -5rem;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  background: var(--glow);
+  filter: blur(90px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.product-row.flip .glow {
+  right: auto;
+  left: -5rem;
+}
+
+.product-row .logo {
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1rem;
+  border-radius: 0.9rem;
+}
+
+.product-row .status {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid currentColor;
+  color: var(--label);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.product-row h3 {
+  margin: 0.8rem 0 0.7rem;
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+.product-row .pitch {
+  max-width: 34rem;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shots {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding-bottom: 2rem;
+}
+
+.shot {
+  width: min(11rem, 42%);
+  height: auto;
+  border: 6px solid #000;
+  border-radius: 1.4rem;
+  box-shadow: 0 1.2rem 2.5rem #0008;
+}
+
+.shot:nth-child(2) {
+  transform: translateY(2rem);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--gutter);
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 2rem;
+  height: 2rem;
+  fill: var(--ink);
+}
+
+.site-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header nav a {
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  position: relative;
+  padding: clamp(3rem, 8vw, 5rem) var(--gutter) clamp(4rem, 10vw, 6rem);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.hero .flock {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--flock);
+}
+
+.hero-text {
+  position: relative;
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+.hero h1 {
+  max-width: 6.5em;
+  margin-bottom: 1.2rem;
+  font-size: clamp(3rem, 11vw, 5.5rem);
+}
+
+.lede {
+  max-width: 34rem;
+  font-size: 1.1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8rem;
+}
+
+.perch {
+  position: absolute;
+  right: -2rem;
+  bottom: -4rem;
+  width: clamp(9rem, 26vw, 17rem);
+  height: clamp(9rem, 26vw, 17rem);
+  fill: var(--raven);
+}
+
+.band {
+  padding: 4rem max(var(--gutter), calc((100% - var(--measure)) / 2 + var(--gutter)));
+}
+
+.band.alt {
+  background: var(--surface);
+}
+
+.band h2 {
+  margin-bottom: 1.2rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.prose {
+  max-width: 38rem;
+}
+
+.prose p + p {
+  margin-top: 1rem;
+}
+
+.founder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+}
+
+.photo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: min(10rem, 100%);
+  aspect-ratio: 1;
+  background: #2a2a2a;
+  color: var(--ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 0.8rem;
+  max-width: 44rem;
+  margin: 1.5rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.5rem;
+  border: 1px solid #333;
+  text-align: center;
+}
+
+.tier-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tier-price {
+  font-family: var(--heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.per {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem var(--gutter);
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.site-footer .socials {
+  margin: 0;
+}
+
+.copyright {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 56.25em) {
+  .product-row,
+  .product-row.flip {
+    grid-template-columns: 1fr;
+  }
+
+  .product-row.flip .product-text {
+    order: 0;
+  }
+
+  .perch {
+    right: -1.5rem;
+    bottom: -2.5rem;
+    width: 7rem;
+    height: 7rem;
+  }
+}
