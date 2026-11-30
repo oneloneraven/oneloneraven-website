@@ -4,13 +4,14 @@ title: One Lone Raven
 description: One Lone Raven makes small, honest apps that are free for everyone.
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div aria-hidden="true">{% flock 7, 260 %}</div>
+  <div class="hero-flock" aria-hidden="true">{% flock 7, 260 %}</div>
   <div class="hero-text">
-    <h1 id="hero-title" class="cap" data-placeholder>Small, honest software.</h1>
-    <p class="lede" data-placeholder>One Lone Raven makes apps that are free for everyone, with no ads and no tracking. A line on who they're for goes here.</p>
+    <h1 id="hero-title" class="cap">Tech without privilege</h1>
+    <p class="lede">One Lone Raven is founded on democratising ethical, privacy-first tech. Our apps are free for individuals, and supported by our patrons. Ad-free, no paywalls, and we don't harvest your data to sell.</p>
     <p class="actions">
       <a class="button" href="{{ site.patreon }}">Support on Patreon</a>
-      <a class="button secondary" href="#products">The products</a>
+      <a class="button secondary" href="#products">Our products</a>
+      <a class="button secondary" href="#story">Our story</a>
     </p>
   </div>
   <svg class="perch" aria-hidden="true" focusable="false"><use href="#raven"/></svg>
@@ -19,7 +20,7 @@ description: One Lone Raven makes small, honest apps that are free for everyone.
 <section id="products" class="products" aria-labelledby="products-title">
   <div class="section-head">
     <p class="kicker">The flock</p>
-    <h2 id="products-title" class="cap">Three apps. All free.</h2>
+    <h2 id="products-title" class="cap">Our products</h2>
   </div>
   {% for product in products %}
     {% set flip = loop.index0 % 2 == 1 %}
@@ -29,7 +30,7 @@ description: One Lone Raven makes small, honest apps that are free for everyone.
 
 <section id="story" class="band alt" aria-labelledby="story-title">
   <p class="kicker">Why</p>
-  <h2 id="story-title" class="cap">Why One Lone Raven</h2>
+  <h2 id="story-title" class="cap">Our story</h2>
   <div class="prose" data-placeholder>
     <p>The story goes here: why One Lone Raven exists, and why the name.</p>
     <p>Every app is free on principle, with no ads and no tracking.</p>
@@ -47,7 +48,7 @@ description: One Lone Raven makes small, honest apps that are free for everyone.
 
 <section id="support" class="band alt support" aria-labelledby="support-title">
   <p class="kicker">Support</p>
-  <h2 id="support-title" class="cap">Keep the raven flying</h2>
+  <h2 id="support-title" class="cap">Support One Lone Raven</h2>
   <p class="prose">Everything One Lone Raven makes is free. Patreon pays for the time it takes.</p>
   <ul class="tiers">
     {% for tier in patreon.tiers %}<li class="tier"><span class="tier-name">{{ tier.name }}</span> <span class="tier-price">{{ tier.price }}</span> <span class="per">a month</span></li>{% endfor %}
