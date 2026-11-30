@@ -41,3 +41,14 @@ test("the raven symbol is defined once and hidden from assistive technology", as
   expect(doc.querySelectorAll("symbol#raven")).toHaveLength(1);
   expect(doc.querySelector("symbol#raven")?.closest("svg")?.getAttribute("aria-hidden")).toBe("true");
 });
+
+test("shared links show the brand share image, from the site itself", async () => {
+  const doc = await page("/");
+  const meta = (/** @type {string} */ key) =>
+    doc.querySelector(`meta[property="${key}"], meta[name="${key}"]`)?.getAttribute("content");
+  expect(meta("og:image")).toBe("https://oneloneraven.com/og/default.png");
+  expect(meta("og:image:width")).toBe("1200");
+  expect(meta("og:image:height")).toBe("630");
+  expect(meta("og:image:alt")).toBe("One Lone Raven: the name beside a raven, over a flock of squares.");
+  expect(meta("twitter:card")).toBe("summary_large_image");
+});
