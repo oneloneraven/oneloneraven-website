@@ -13,8 +13,9 @@
     "beta": true,
     "d1": false,
     "owner_org": true,
+    "serves_apex": true,
     "turnstile": false,
-    "zone_shared": false
+    "zone_shared": true
   },
   "skipped": {},
   "exceptions": []
