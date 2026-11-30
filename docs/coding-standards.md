@@ -109,8 +109,9 @@ by hand at phone and desktop widths in light and dark themes.
 
 ### Security
 
-- Keep [the threat model](threat-model.md) current. A change that adds or
-  moves a trust boundary updates it in the same PR: a new host, an auth or
+- Keep the threat model current. It's in the private vault
+  (`oneloneraven-vault/oneloneraven-website/threat-model.md`). A change that adds or moves a
+  trust boundary updates it in a paired vault PR: a new host, an auth or
   session change, data exposed beyond its owner, a new processor, a new
   secret or CI permission.
 - Secrets never enter git. Local secrets files are gitignored and treated
@@ -207,6 +208,23 @@ whether the design is idiomatic for the platform rather than fighting it.
   production's. A binding on `env.preview` is also repeated under
   `env.preview.previews`, because a Workers Preview inherits nothing from its
   environment.
+- **Worker secrets reach the Worker only through the manual "Sync Worker
+  secrets" workflow**, from a secret of the `production` GitHub environment,
+  passed through env and piped on stdin, never printed or written to a
+  summary, so a rebuild or a new maintainer needs no local Cloudflare
+  credentials. This applies where the project has an admin section or a
+  Turnstile-guarded form.
+- **An admin section is checked twice.** Access decides who may sign in; the
+  Worker then verifies the Access token (RS256 only, signature, `aud`, `iss`,
+  `exp` and `nbf`) and accepts only `OWNER_EMAIL`, failing closed when
+  anything is missing. `ADMIN_ACCESS_CHECK` is `"off"` only in e2e and
+  development, never in production or beta. This applies where the project
+  has an admin section.
+- **A Turnstile check fails closed.** The Worker verifies every token
+  server-side with the widget's secret, which is a Worker secret and never a
+  var, and refuses on a missing token, secret or sitekey, an outage, a timeout
+  or anything but `success: true`. The secret is set as described above. This
+  applies where the project has a Turnstile-guarded form.
 - **API responses for changing data send `Cache-Control: no-store`.**
 - **Verify platform behaviour empirically** (a real request, `wrangler dev`,
   `--dry-run`) rather than trusting documentation alone.
