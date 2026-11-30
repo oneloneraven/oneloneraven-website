@@ -24,8 +24,10 @@
 <body>
 {% include "raven.njk" %}
 <a class="skip-link" href="#main">Skip to content</a>
+{% include "site-header.njk" %}
 <main id="main">
 {{ content | safe }}
 </main>
+{% include "site-footer.njk" %}
 </body>
 </html>
