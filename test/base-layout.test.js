@@ -26,3 +26,18 @@ test("a skip link leads to the main landmark", async () => {
   expect(doc.body.querySelector("a")?.getAttribute("href")).toBe("#main");
   expect(doc.querySelector("main#main")).not.toBeNull();
 });
+
+test("pages load the hashed stylesheet and preload both self-hosted fonts", async () => {
+  const doc = await page("/");
+  expect(doc.querySelector('link[rel="stylesheet"]')?.getAttribute("href")).toMatch(
+    /^\/styles\/site\.css\?v=[0-9a-f]{10}$/,
+  );
+  const preloads = [...doc.querySelectorAll('link[rel="preload"][as="font"]')].map(link => link.getAttribute("href"));
+  expect(preloads).toEqual(["/fonts/atkinson-hyperlegible-next.woff2", "/fonts/bricolage-grotesque.woff2"]);
+});
+
+test("the raven symbol is defined once and hidden from assistive technology", async () => {
+  const doc = await page("/");
+  expect(doc.querySelectorAll("symbol#raven")).toHaveLength(1);
+  expect(doc.querySelector("symbol#raven")?.closest("svg")?.getAttribute("aria-hidden")).toBe("true");
+});
