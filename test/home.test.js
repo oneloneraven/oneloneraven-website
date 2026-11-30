@@ -20,7 +20,11 @@ test("the hero and the support section both ask for Patreon support", async () =
     const link = doc.querySelector(`${selector} a[href="${PATREON}"]`);
     expect(text(link), selector).toBe("Support on Patreon");
   }
-  expect(doc.querySelector('.hero a[href="#products"]')).not.toBeNull();
+  expect([...doc.querySelectorAll(".hero .actions a")].map(link => [text(link), link.getAttribute("href")])).toEqual([
+    ["Support on Patreon", PATREON],
+    ["Our products", "#products"],
+    ["Our story", "#story"],
+  ]);
 });
 
 test("the support section lists the Patreon tiers in order, monthly", async () => {
@@ -40,8 +44,31 @@ test("the founder section names Nix Crabtree", async () => {
 
 test("the main navigation links to products, story and support", async () => {
   const doc = await page("/");
-  const links = [...doc.querySelectorAll('header nav[aria-label="Main"] a')].map(link => link.getAttribute("href"));
-  expect(links).toEqual(["#products", "#story", "#support"]);
+  const links = [...doc.querySelectorAll('header nav[aria-label="Main"] a')].map(link => [
+    text(link),
+    link.getAttribute("href"),
+  ]);
+  expect(links).toEqual([
+    ["Products", "#products"],
+    ["Story", "#story"],
+    ["Support us", "#support"],
+  ]);
+});
+
+test("section headings echo the hero buttons", async () => {
+  const doc = await page("/");
+  expect(text(doc.querySelector("#products h2"))).toBe("Our products");
+  expect(text(doc.querySelector("#story h2"))).toBe("Our story");
+  expect(text(doc.querySelector("#support h2"))).toBe("Support One Lone Raven");
+});
+
+test("the hero sub-heading is the final copy", async () => {
+  const doc = await page("/");
+  const lede = doc.querySelector(".hero .lede");
+  expect(text(lede)).toBe(
+    "One Lone Raven is founded on democratising ethical, privacy-first tech. Our apps are free for individuals, and supported by our patrons. Ad-free, no paywalls, and we don't harvest your data to sell.",
+  );
+  expect(lede?.hasAttribute("data-placeholder")).toBe(false);
 });
 
 test("the footer links to One Lone Raven's socials, in order", async () => {

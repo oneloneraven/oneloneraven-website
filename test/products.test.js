@@ -94,3 +94,16 @@ test("each product links to its Instagram, and Beyond Borders to its UpScrolled"
     ["https://www.instagram.com/wearebeyondborders/", "https://upscrolled.com/@wearebeyondborders"],
   ]);
 });
+
+test("Climbing Logbook's pitch is its brand tagline", async () => {
+  const doc = await page("/");
+  const pitch = doc.querySelector(".product-row--climbing-logbook .pitch");
+  expect(text(pitch)).toBe("Log your climbs. Visualise your progress.");
+  expect(pitch?.hasAttribute("data-placeholder")).toBe(false);
+});
+
+test("every product lists Instagram, Facebook and Threads, in that order", async () => {
+  const doc = await page("/");
+  for (const row of doc.querySelectorAll("#products article.product-row"))
+    expect([...row.querySelectorAll(".socials a")].map(text).slice(0, 3)).toEqual(["Instagram", "Facebook", "Threads"]);
+});

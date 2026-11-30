@@ -314,8 +314,15 @@ p {
 
 .hero {
   position: relative;
+  z-index: 1;
   padding: clamp(3rem, 8vw, 5rem) var(--gutter) clamp(4rem, 10vw, 6rem);
+  border-bottom: 2px solid #333;
   background: var(--surface);
+}
+
+.hero-flock {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
 }
 
@@ -350,12 +357,14 @@ p {
   gap: 0 0.8rem;
 }
 
+/* The raven's feet are 78% of the way down its symbol, so it stands on the hero's bottom edge and its tail hangs over. */
 .perch {
+  --perch: clamp(9rem, 26vw, 17rem);
   position: absolute;
-  right: -2rem;
-  bottom: -4rem;
-  width: clamp(9rem, 26vw, 17rem);
-  height: clamp(9rem, 26vw, 17rem);
+  right: var(--gutter);
+  bottom: calc(var(--perch) * -0.22 - 1px);
+  width: var(--perch);
+  height: var(--perch);
   fill: var(--raven);
 }
 
@@ -467,10 +476,11 @@ p {
     order: 0;
   }
 
+  .hero {
+    padding-bottom: 6.5rem;
+  }
+
   .perch {
-    right: -1.5rem;
-    bottom: -2.5rem;
-    width: 7rem;
-    height: 7rem;
+    --perch: 7rem;
   }
 }

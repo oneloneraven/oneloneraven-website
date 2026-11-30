@@ -4,6 +4,7 @@ const instagram = (/** @type {string} */ handle) => ({
   label: "Instagram",
   url: `https://www.instagram.com/${handle}/`,
 });
+const facebookPlaceholder = { label: "Facebook", url: "#" };
 const threadsPlaceholder = { label: "Threads", url: "#" };
 
 export default validateProducts([
@@ -13,7 +14,7 @@ export default validateProducts([
     status: "launching-soon",
     pitch: "Talk with people who can hear, quickly and simply. One more line on who it's for.",
     url: "https://deaftly.com/",
-    socials: [instagram("deaftly"), threadsPlaceholder],
+    socials: [instagram("deaftly"), facebookPlaceholder, threadsPlaceholder],
     glow: "#6a4596",
     text: "#c7a8e6",
     logo: "/products/deaftly.svg",
@@ -33,14 +34,14 @@ export default validateProducts([
     slug: "climbing-logbook",
     name: "Climbing Logbook",
     status: "coming-soon",
-    pitch: "Log, edit and browse your climbs. Works offline. One more line on who it's for.",
+    pitch: "Log your climbs. Visualise your progress.",
     url: "https://climbinglogbook.com/",
-    socials: [instagram("myclimbinglogbook"), threadsPlaceholder],
+    socials: [instagram("myclimbinglogbook"), facebookPlaceholder, threadsPlaceholder],
     glow: "#ff2727",
     text: "#ff5a5a",
     logo: "/products/climbing-logbook.svg",
     screenshots: [],
-    placeholder: true,
+    placeholder: false,
   },
   {
     slug: "beyond-borders",
@@ -50,6 +51,7 @@ export default validateProducts([
     url: "https://wearebeyondborders.com/",
     socials: [
       instagram("wearebeyondborders"),
+      facebookPlaceholder,
       threadsPlaceholder,
       { label: "UpScrolled", url: "https://upscrolled.com/@wearebeyondborders" },
     ],
