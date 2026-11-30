@@ -111,3 +111,158 @@ p {
 .skip-link:focus {
   top: 1rem;
 }
+
+.kicker {
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.1rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.button:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.secondary:hover {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.section-head {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 4rem var(--gutter) 2rem;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.product-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3rem var(--gutter);
+  border-top: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.product-row.flip {
+  grid-template-columns: 1fr 1.1fr;
+}
+
+.product-row.flip .product-text {
+  order: 2;
+}
+
+.product-row.no-shots {
+  grid-template-columns: 1fr;
+}
+
+.product-row > :not(.glow) {
+  position: relative;
+}
+
+.product-row .glow {
+  position: absolute;
+  top: -4rem;
+  right: -5rem;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  background: var(--glow);
+  filter: blur(90px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.product-row.flip .glow {
+  right: auto;
+  left: -5rem;
+}
+
+.product-row .logo {
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1rem;
+  border-radius: 0.9rem;
+}
+
+.product-row .status {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid currentColor;
+  color: var(--label);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.product-row h3 {
+  margin: 0.8rem 0 0.7rem;
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+.product-row .pitch {
+  max-width: 34rem;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shots {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding-bottom: 2rem;
+}
+
+.shot {
+  width: min(11rem, 42%);
+  height: auto;
+  border: 6px solid #000;
+  border-radius: 1.4rem;
+  box-shadow: 0 1.2rem 2.5rem #0008;
+}
+
+.shot:nth-child(2) {
+  transform: translateY(2rem);
+}

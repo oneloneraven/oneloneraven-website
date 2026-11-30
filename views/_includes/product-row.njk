@@ -1,0 +1,20 @@
+<article class="product-row product-row--{{ product.slug }}{% if flip %} flip{% endif %}{% if not product.screenshots.length %} no-shots{% endif %}">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="product-text">
+    <img class="logo" src="{{ product.logo | asset }}" alt="" width="64" height="64">
+    <p class="status">{{ statusLabel[product.status] }}</p>
+    <h3 class="cap">{{ product.name }}</h3>
+    <p class="pitch"{% if product.placeholder %} data-placeholder{% endif %}>{{ product.pitch }}</p>
+    <a class="button" href="{{ product.url }}">Visit {{ product.url | replace("https://", "") | replace("/", "") }}</a>
+    {% if product.socials.length %}
+    <ul class="socials" aria-label="{{ product.name }} elsewhere">
+      {% for social in product.socials %}<li><a href="{{ social.url }}"{% if social.url == "#" %} data-placeholder{% endif %}>{{ social.label }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% if product.screenshots.length %}
+  <div class="shots">
+    {% for shot in product.screenshots %}<img class="shot" src="{{ shot.src | asset }}" alt="{{ shot.alt }}" width="390" height="600" loading="lazy">{% endfor %}
+  </div>
+  {% endif %}
+</article>
