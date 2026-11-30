@@ -6,6 +6,7 @@ const env = { APP_ENV: "test", RELEASE_VERSION: "v1.2.3", ASSETS: { fetch: async
 test("health reports the environment and release", async () => {
   const response = await worker.fetch(new Request("https://example.test/api/health"), env);
   expect(response.headers.get("Cache-Control")).toBe("no-store");
+  expect(response.headers.get("Content-Security-Policy")).toBe("default-src 'none'; frame-ancestors 'none'");
   expect(await response.json()).toEqual({ ok: true, environment: "test", version: "v1.2.3" });
 });
 

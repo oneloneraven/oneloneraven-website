@@ -17,7 +17,10 @@ Last checked against both lists on 2026-10-28.
 | Vitest | Running unit tests | VoidZero Inc. | No | Allowed |
 | Biome | Linting and formatting | Biome project (independent open source) | No | Allowed |
 | TypeScript (`tsc`) | Type checking | Microsoft | Yes | Free, dev-only, no maintained non-Microsoft JavaScript type checker: allowed under the free-tool exception. |
-| Vite | Building and serving the web app | VoidZero Inc. | No | Allowed |
+| Eleventy | Building the site's static pages | Eleventy project (independent open source) | No | Allowed |
+| linkedom | Parsing built pages in unit tests | Andrea Giammarchi (independent open source) | No | Allowed. Dev only. |
+| Bricolage Grotesque (OFL-1.1) | The heading typeface, self-hosted | Mathieu Triay | No | Allowed |
+| Atkinson Hyperlegible Next (OFL-1.1) | The body typeface, self-hosted | Braille Institute of America | No | Allowed |
 | axe-core | Automated accessibility checks | Deque Systems | No | Allowed |
 | WebdriverIO | Running end-to-end tests in a browser | OpenJS Foundation | No | Allowed. Chosen over Playwright, whose maintainer Microsoft is a consumer boycott target. |
 | OpenTofu | Managing the zone's DNS and settings as code | OpenTofu project (Linux Foundation) | No | Allowed. Chosen over Terraform, whose owner IBM is a No Tech for Apartheid target. |

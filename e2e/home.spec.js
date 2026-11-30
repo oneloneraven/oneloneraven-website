@@ -1,8 +1,9 @@
-import { $, browser, expect } from "@wdio/globals";
+import { $$, browser, expect } from "@wdio/globals";
 
 describe("home page @safari", () => {
-  it("greets", async () => {
+  it("serves the built page with one main heading", async () => {
     await browser.url("/");
-    await expect($("h1")).toHaveText("Hello from OneLoneRaven website");
+    await expect(browser).toHaveTitle("One Lone Raven");
+    await expect($$("h1")).toBeElementsArrayOfSize(1);
   });
 });
