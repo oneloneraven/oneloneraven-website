@@ -188,6 +188,7 @@ p {
 
 .product-row > :not(.glow) {
   position: relative;
+  min-width: 0;
 }
 
 .product-row .glow {
@@ -391,10 +392,10 @@ p {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 10rem;
-  height: 10rem;
+  width: min(10rem, 100%);
+  aspect-ratio: 1;
   background: #2a2a2a;
-  color: var(--muted);
+  color: var(--ink);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -402,7 +403,7 @@ p {
 
 .tiers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
   gap: 0.8rem;
   max-width: 44rem;
   margin: 1.5rem 0 0.5rem;
@@ -454,4 +455,22 @@ p {
 
 .copyright {
   font-size: 0.8rem;
+}
+
+@media (max-width: 56.25em) {
+  .product-row,
+  .product-row.flip {
+    grid-template-columns: 1fr;
+  }
+
+  .product-row.flip .product-text {
+    order: 0;
+  }
+
+  .perch {
+    right: -1.5rem;
+    bottom: -2.5rem;
+    width: 7rem;
+    height: 7rem;
+  }
 }
