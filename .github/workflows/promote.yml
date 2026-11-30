@@ -38,6 +38,8 @@ jobs:
           persist-credentials: false
       - uses: $/.github/actions/setup-node-pnpm
       - run: pnpm build
+      - name: Refuse placeholder copy
+        run: pnpm check:placeholders
       - name: Deploy to production
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
