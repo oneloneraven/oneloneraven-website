@@ -16,5 +16,5 @@ test("clean HTML has no placeholders", () => {
 
 test("the first cut still has placeholders, so it can't reach production yet", async () => {
   const html = (await buildSite()).get("/") ?? "";
-  expect(findPlaceholders(html)).toContain("Small, honest software.");
+  expect(findPlaceholders(html)).toContain("A two or three line bio goes here.");
 });

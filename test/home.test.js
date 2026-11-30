@@ -10,8 +10,8 @@ test("the page has one main heading, the brand line", async () => {
   const doc = await page("/");
   const headings = doc.querySelectorAll("h1");
   expect(headings).toHaveLength(1);
-  expect(text(headings[0])).toBe("Small, honest software.");
-  expect(headings[0].hasAttribute("data-placeholder")).toBe(true);
+  expect(text(headings[0])).toBe("Tech without privilege");
+  expect(headings[0].hasAttribute("data-placeholder")).toBe(false);
 });
 
 test("the hero and the support section both ask for Patreon support", async () => {
