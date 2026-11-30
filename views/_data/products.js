@@ -1,9 +1,10 @@
 import { validateProducts } from "../../lib/products.js";
 
-const placeholderSocials = [
-  { label: "Instagram", url: "#" },
-  { label: "Threads", url: "#" },
-];
+const instagram = (/** @type {string} */ handle) => ({
+  label: "Instagram",
+  url: `https://www.instagram.com/${handle}/`,
+});
+const threadsPlaceholder = { label: "Threads", url: "#" };
 
 export default validateProducts([
   {
@@ -12,7 +13,7 @@ export default validateProducts([
     status: "launching-soon",
     pitch: "Talk with people who can hear, quickly and simply. One more line on who it's for.",
     url: "https://deaftly.com/",
-    socials: placeholderSocials,
+    socials: [instagram("deaftly"), threadsPlaceholder],
     glow: "#6a4596",
     text: "#c7a8e6",
     logo: "/products/deaftly.svg",
@@ -34,7 +35,7 @@ export default validateProducts([
     status: "coming-soon",
     pitch: "Log, edit and browse your climbs. Works offline. One more line on who it's for.",
     url: "https://climbinglogbook.com/",
-    socials: placeholderSocials,
+    socials: [instagram("myclimbinglogbook"), threadsPlaceholder],
     glow: "#ff2727",
     text: "#ff5a5a",
     logo: "/products/climbing-logbook.svg",
@@ -47,7 +48,11 @@ export default validateProducts([
     status: "live",
     pitch: "Add a flag border to your profile picture to show support for marginalised groups and causes.",
     url: "https://wearebeyondborders.com/",
-    socials: placeholderSocials,
+    socials: [
+      instagram("wearebeyondborders"),
+      threadsPlaceholder,
+      { label: "UpScrolled", url: "https://upscrolled.com/@wearebeyondborders" },
+    ],
     glow: "#f2a900",
     text: "#f2a900",
     logo: "/products/beyond-borders.png",

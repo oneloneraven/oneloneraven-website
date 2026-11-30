@@ -54,6 +54,7 @@ test("the footer links to One Lone Raven's socials, in order", async () => {
     "Patreon",
   ]);
   expect(doc.querySelector(`footer .socials a[href="${PATREON}"]`)).not.toBeNull();
+  expect(doc.querySelector('footer .socials a[href="https://www.instagram.com/oneloneraven/"]')).not.toBeNull();
 });
 
 test("the copy uses no en or em dashes and says free plainly", async () => {

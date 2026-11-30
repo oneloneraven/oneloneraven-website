@@ -82,3 +82,15 @@ test("each product's colours are served as a stylesheet, not inline styles", asy
   expect(doc.querySelectorAll("[style]")).toHaveLength(0);
   expect(doc.querySelector('link[href^="/styles/products.css?v="]')).not.toBeNull();
 });
+
+test("each product links to its Instagram, and Beyond Borders to its UpScrolled", async () => {
+  const doc = await page("/");
+  const links = [...doc.querySelectorAll("#products article.product-row")].map(row =>
+    [...row.querySelectorAll(".socials a")].map(link => link.getAttribute("href")).filter(href => href !== "#"),
+  );
+  expect(links).toEqual([
+    ["https://www.instagram.com/deaftly/"],
+    ["https://www.instagram.com/myclimbinglogbook/"],
+    ["https://www.instagram.com/wearebeyondborders/", "https://upscrolled.com/@wearebeyondborders"],
+  ]);
+});
