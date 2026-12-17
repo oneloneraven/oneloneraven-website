@@ -42,6 +42,37 @@ test("the founder section names Nix Crabtree", async () => {
   expect(text(doc.querySelector("#founder h2"))).toBe("Nix Crabtree");
 });
 
+test("our story is the approved copy, in order, with no placeholder and no Patreon-only paragraph", async () => {
+  const doc = await page("/");
+  const story = doc.querySelector("#story .prose");
+  expect(story?.hasAttribute("data-placeholder")).toBe(false);
+  expect([...(story?.querySelectorAll("p") ?? [])].map(text)).toEqual([
+    "Hi! I'm Nix, founder of One Lone Raven. A software studio founded on the principles of ethical, privacy-first tech. I create apps and services which I put out into the world for free.",
+    "Why? Because I believe in the democratisation of tech: tech for good; tech without privilege; tech without paywalls or ads or data harvesting.",
+    "How? Because of people like you. One Lone Raven is supported by patrons. People who believe in what I do, or find my apps and services useful.",
+    "By becoming a patron, even for one month, you directly support what I do and you pay for those who can't afford to, so everybody gets the same benefit. That's tech without privilege.",
+    "Thanks for reading, and thanks for supporting One Lone Raven.",
+  ]);
+  expect(story?.querySelector("a")).toBeNull();
+  expect([...(story?.querySelectorAll("strong") ?? [])].map(text)).toEqual(["Nix", "One Lone Raven", "Why?", "How?"]);
+});
+
+test("the founder section has the bio and a lazy, sized, described photo", async () => {
+  const doc = await page("/");
+  expect(text(doc.querySelector("#founder .prose"))).toMatch(
+    /^I've worked in tech for 30\+ years, creating software, integrations, and architecture /,
+  );
+  expect(doc.querySelector("#founder [data-placeholder]")).toBeNull();
+  const img = doc.querySelector("#founder img");
+  expect(img?.getAttribute("alt")).toBe("Nix, founder of One Lone Raven");
+  expect(img?.getAttribute("loading")).toBe("lazy");
+  expect([img?.getAttribute("width"), img?.getAttribute("height")]).toEqual(["800", "800"]);
+  expect(img?.getAttribute("src")).toMatch(/^\/founder\/nix\.jpg\?v=/);
+  expect(doc.querySelector('#founder source[type="image/webp"]')?.getAttribute("srcset")).toMatch(
+    /^\/founder\/nix\.webp\?v=/,
+  );
+});
+
 test("the main navigation links to products, story and support", async () => {
   const doc = await page("/");
   const links = [...doc.querySelectorAll('header nav[aria-label="Main"] a')].map(link => [

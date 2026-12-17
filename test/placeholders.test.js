@@ -14,7 +14,7 @@ test("clean HTML has no placeholders", () => {
   expect(findPlaceholders("<p>Real</p>")).toEqual([]);
 });
 
-test("the first cut still has placeholders, so it can't reach production yet", async () => {
+test("the page still has placeholder links, so it can't reach production yet", async () => {
   const html = (await buildSite()).get("/") ?? "";
-  expect(findPlaceholders(html)).toContain("A two or three line bio goes here.");
+  expect(findPlaceholders(html)).toContain('Facebook (href="#")');
 });
