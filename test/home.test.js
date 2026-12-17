@@ -108,7 +108,6 @@ test("the footer links to One Lone Raven's socials, in order", async () => {
     "Instagram",
     "Facebook",
     "Threads",
-    "UpScrolled",
     "Patreon",
   ]);
   expect(doc.querySelector(`footer .socials a[href="${PATREON}"]`)).not.toBeNull();
