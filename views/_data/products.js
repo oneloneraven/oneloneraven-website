@@ -4,17 +4,23 @@ const instagram = (/** @type {string} */ handle) => ({
   label: "Instagram",
   url: `https://www.instagram.com/${handle}/`,
 });
-const facebookPlaceholder = { label: "Facebook", url: "#" };
-const threadsPlaceholder = { label: "Threads", url: "#" };
+const facebook = (/** @type {string} */ handle) => ({
+  label: "Facebook",
+  url: `https://www.facebook.com/${handle}`,
+});
+const threads = (/** @type {string} */ handle) => ({
+  label: "Threads",
+  url: `https://www.threads.com/@${handle}`,
+});
 
 export default validateProducts([
   {
     slug: "deaftly",
     name: "Deaftly",
     status: "launching-soon",
-    pitch: "Talk with people who can hear, quickly and simply. One more line on who it's for.",
+    pitch: "An app to help deaf people communicate with hearing people quickly and easily",
     url: "https://deaftly.com/",
-    socials: [instagram("deaftly"), facebookPlaceholder, threadsPlaceholder],
+    socials: [instagram("deaftly"), facebook("deaftlyapp"), threads("deaftly")],
     glow: "#6a4596",
     text: "#c7a8e6",
     logo: "/products/deaftly.svg",
@@ -28,7 +34,7 @@ export default validateProducts([
         alt: "A face to face chat in Deaftly: the typed message shows upside down at the top for the person opposite.",
       },
     ],
-    placeholder: true,
+    placeholder: false,
   },
   {
     slug: "climbing-logbook",
@@ -36,7 +42,7 @@ export default validateProducts([
     status: "coming-soon",
     pitch: "Log your climbs. Visualise your progress.",
     url: "https://climbinglogbook.com/",
-    socials: [instagram("myclimbinglogbook"), facebookPlaceholder, threadsPlaceholder],
+    socials: [instagram("myclimbinglogbook"), facebook("myclimbinglogbook"), threads("myclimbinglogbook")],
     glow: "#ff2727",
     text: "#ff5a5a",
     logo: "/products/climbing-logbook.svg",
@@ -50,15 +56,15 @@ export default validateProducts([
     pitch: "Add a flag border to your profile picture to show support for marginalised groups and causes.",
     url: "https://wearebeyondborders.com/",
     socials: [
-      instagram("wearebeyondborders"),
-      facebookPlaceholder,
-      threadsPlaceholder,
+      instagram("wearebeyondbordersapp"),
+      facebook("wearebeyondborders"),
+      threads("wearebeyondbordersapp"),
       { label: "UpScrolled", url: "https://upscrolled.com/@wearebeyondborders" },
     ],
     glow: "#f2a900",
     text: "#f2a900",
     logo: "/products/beyond-borders.png",
     screenshots: [],
-    placeholder: true,
+    placeholder: false,
   },
 ]);
