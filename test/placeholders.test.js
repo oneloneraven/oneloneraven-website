@@ -14,7 +14,7 @@ test("clean HTML has no placeholders", () => {
   expect(findPlaceholders("<p>Real</p>")).toEqual([]);
 });
 
-test("the page still has placeholder links, so it can't reach production yet", async () => {
+test("the only placeholder left is One Lone Raven's own UpScrolled link", async () => {
   const html = (await buildSite()).get("/") ?? "";
-  expect(findPlaceholders(html)).toContain('Facebook (href="#")');
+  expect(findPlaceholders(html)).toEqual(['UpScrolled (href="#")']);
 });

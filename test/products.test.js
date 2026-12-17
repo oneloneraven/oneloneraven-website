@@ -83,16 +83,32 @@ test("each product's colours are served as a stylesheet, not inline styles", asy
   expect(doc.querySelector('link[href^="/styles/products.css?v="]')).not.toBeNull();
 });
 
-test("each product links to its Instagram, and Beyond Borders to its UpScrolled", async () => {
+test("each product links to its Instagram, Facebook and Threads, and Beyond Borders to its UpScrolled", async () => {
   const doc = await page("/");
   const links = [...doc.querySelectorAll("#products article.product-row")].map(row =>
-    [...row.querySelectorAll(".socials a")].map(link => link.getAttribute("href")).filter(href => href !== "#"),
+    [...row.querySelectorAll(".socials a")].map(link => link.getAttribute("href")),
   );
   expect(links).toEqual([
-    ["https://www.instagram.com/deaftly/"],
-    ["https://www.instagram.com/myclimbinglogbook/"],
-    ["https://www.instagram.com/wearebeyondborders/", "https://upscrolled.com/@wearebeyondborders"],
+    ["https://www.instagram.com/deaftly/", "https://www.facebook.com/deaftlyapp", "https://www.threads.com/@deaftly"],
+    [
+      "https://www.instagram.com/myclimbinglogbook/",
+      "https://www.facebook.com/myclimbinglogbook",
+      "https://www.threads.com/@myclimbinglogbook",
+    ],
+    [
+      "https://www.instagram.com/wearebeyondbordersapp/",
+      "https://www.facebook.com/wearebeyondborders",
+      "https://www.threads.com/@wearebeyondbordersapp",
+      "https://upscrolled.com/@wearebeyondborders",
+    ],
   ]);
+});
+
+test("Deaftly's pitch is its approved long tagline", async () => {
+  const doc = await page("/");
+  const pitch = doc.querySelector(".product-row--deaftly .pitch");
+  expect(text(pitch)).toBe("An app to help deaf people communicate with hearing people quickly and easily");
+  expect(pitch?.hasAttribute("data-placeholder")).toBe(false);
 });
 
 test("Climbing Logbook's pitch is its brand tagline", async () => {
