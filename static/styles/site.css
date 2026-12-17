@@ -397,17 +397,15 @@ p {
 }
 
 .photo {
-  display: flex;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  width: min(10rem, 100%);
+  width: min(14rem, 100%);
   aspect-ratio: 1;
-  background: #2a2a2a;
-  color: var(--ink);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .tiers {
