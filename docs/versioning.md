@@ -50,6 +50,12 @@ because a push made with the default `GITHUB_TOKEN` doesn't trigger other
 workflows. The workflow never pushes to `main`, so branch protection is
 unaffected. `workflow_dispatch` remains as a manual override.
 
+Each release starts as a pre-release, because its tag only deploys to beta.
+"Promote to production" deploys a chosen tag to production, then marks its
+release as the latest one, so GitHub's latest release is always what's in
+production. Run it on the tag itself:
+`gh workflow run promote.yml --ref vX.Y.Z -f tag=vX.Y.Z`.
+
 ## What's new
 
 Release notes are the lines under the PR's "What's new" heading, one plain
