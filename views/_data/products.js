@@ -27,7 +27,7 @@ export default validateProducts([
     screenshots: [
       {
         src: "/products/hub.webp",
-        alt: "Deaftly's home screen, with options to start typing, use a template, or chat face to face or side by side.",
+        alt: "Deaftly's home screen, with buttons for Start typing, Templates, Face to face, Side by side and Transcribe.",
       },
       {
         src: "/products/face-to-face.webp",

@@ -1,0 +1,7 @@
+{
+  "label": "release: patch",
+  "files": {
+    "products/deaftly/screens/website-hub.webp": "static/products/hub.webp",
+    "products/deaftly/screens/website-face-to-face.webp": "static/products/face-to-face.webp"
+  }
+}
