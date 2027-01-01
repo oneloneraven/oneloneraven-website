@@ -27,10 +27,12 @@ export default validateProducts([
     screenshots: [
       {
         src: "/products/hub.webp",
+        dark: "/products/hub-dark.webp",
         alt: "Deaftly's home screen, with buttons for Start typing, Templates, Face to face, Side by side and Transcribe.",
       },
       {
         src: "/products/face-to-face.webp",
+        dark: "/products/face-to-face-dark.webp",
         alt: "A face to face chat in Deaftly: the typed message shows upside down at the top for the person opposite.",
       },
     ],
