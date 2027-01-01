@@ -14,7 +14,7 @@
   </div>
   {% if product.screenshots.length %}
   <div class="shots">
-    {% for shot in product.screenshots %}<img class="shot" src="{{ shot.src | asset }}" alt="{{ shot.alt }}" width="390" height="600" loading="lazy">{% endfor %}
+    {% for shot in product.screenshots %}<picture><source media="(prefers-color-scheme: dark)" srcset="{{ shot.dark | asset }}"><img class="shot" src="{{ shot.src | asset }}" alt="{{ shot.alt }}" width="390" height="600" loading="lazy"></picture>{% endfor %}
   </div>
   {% endif %}
 </article>

@@ -256,15 +256,33 @@ p {
   padding-bottom: 2rem;
 }
 
-.shot {
+.shots picture {
   width: min(11rem, 42%);
+}
+
+.shot {
+  display: block;
+  width: 100%;
   height: auto;
   border: 6px solid #000;
   border-radius: 1.4rem;
   box-shadow: 0 1.2rem 2.5rem #0008;
 }
 
-.shot:nth-child(2) {
+.product-row--deaftly .shot {
+  padding: 5px;
+  border: 0;
+  border-radius: 1.75rem;
+  box-shadow:
+    inset 0 0 0 1px #4e2f75,
+    inset 0 0 0 2px #8f6cc0,
+    inset 0 0 0 3px #bb9ce2,
+    inset 0 0 0 4px #8460b5,
+    inset 0 0 0 5px #43296a,
+    0 18px 34px -10px rgb(20 10 32 / 35%);
+}
+
+.shots picture:nth-child(2) {
   transform: translateY(2rem);
 }
 

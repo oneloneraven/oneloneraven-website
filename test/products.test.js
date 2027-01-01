@@ -32,7 +32,15 @@ test("a missing field fails the build, naming the product and the field", () => 
 });
 
 test("a screenshot without alt text fails the build", () => {
-  expect(() => validateProducts([{ ...valid, screenshots: [{ src: "/products/x.webp", alt: "" }] }])).toThrow(
+  expect(() =>
+    validateProducts([
+      { ...valid, screenshots: [{ src: "/products/x.webp", dark: "/products/x-dark.webp", alt: "" }] },
+    ]),
+  ).toThrow("climbing-logbook: screenshots");
+});
+
+test("a screenshot without a dark version fails the build", () => {
+  expect(() => validateProducts([{ ...valid, screenshots: [{ src: "/products/x.webp", alt: "x" }] }])).toThrow(
     "climbing-logbook: screenshots",
   );
 });
